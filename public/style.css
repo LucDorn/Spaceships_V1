@@ -1,109 +1,444 @@
+/* ============================================================
+   Cookie Clicker – UI skin
+   Follows the game's own visual language: black noise backdrop,
+   Tahoma UI text, thin beveled gold/brown frames, Georgia/
+   Merriweather headings, small-caps section rules.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&display=swap');
+
+:root {
+    --font-ui: Tahoma, Arial, sans-serif;
+    --font-title: 'Merriweather', Georgia, serif;
+    --gold-line: #e2dd48;
+    --green: #6f6;
+    --red: #f66;
+    --cyan: #6cf;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html,
 body {
-    font-family: system-ui, sans-serif;
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    color: #222;
+    min-height: 100%;
 }
 
+body {
+    margin: 0;
+    color: #fff;
+    background-color: #000;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 45% 40%, rgba(90, 64, 34, .30), rgba(0, 0, 0, .88) 72%);
+    background-size: 160px 160px, cover;
+    background-attachment: fixed;
+    font: 13px/1.3 var(--font-ui);
+    overflow-x: hidden;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    padding-bottom: 32px;
+}
+
+button {
+    margin: 0;
+    font: inherit;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+button:focus {
+    outline: 1px solid rgba(255, 200, 100, .5);
+    outline-offset: -1px;
+}
+
+/* ---------------- Title ---------------- */
 h1 {
+    margin: 0;
+    padding: 22px 16px 6px;
     text-align: center;
+    font-family: var(--font-title);
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 1px 4px #000, 0 0 24px rgba(255, 226, 160, .18);
 }
 
+/* ---------------- Cookie counter ---------------- */
 .stats {
-    background: #fef6e4;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    margin-bottom: 1rem;
+    margin: 10px 16px 0;
+    padding: 10px 12px 8px;
+    text-align: center;
+    background: rgba(0, 0, 0, .45);
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    border-bottom: 1px solid rgba(0, 0, 0, .85);
+    box-shadow:
+        inset 0 0 32px rgba(0, 0, 0, .75),
+        0 2px 6px rgba(0, 0, 0, .6);
 }
 
 .stats p {
-    margin: .3rem 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: .05em;
+    color: rgba(255, 255, 255, .6);
 }
 
+.stats strong {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+
+.stats p:first-child strong {
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.05;
+    text-shadow:
+        1px 0 0 #000,
+        -1px 0 0 #000,
+        0 1px 0 #000,
+        0 -1px 0 #000,
+        0 2px 6px #000,
+        0 0 14px rgba(255, 240, 200, .22);
+}
+
+.stats p:not(:first-child) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.stats p:not(:first-child) strong {
+    font-size: 13px;
+    text-shadow: 0 1px 2px #000;
+}
+
+/* ---------------- Status line ---------------- */
+#status {
+    min-height: 16px;
+    margin: 10px 16px;
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255, 255, 255, .6);
+    text-shadow: 0 1px 2px #000;
+}
+
+#status[data-soort="error"] {
+    color: var(--red);
+    text-shadow: 0 0 8px rgba(255, 60, 40, .35);
+}
+
+#status[data-soort="success"] {
+    color: var(--green);
+    text-shadow: 0 0 8px rgba(60, 255, 80, .3);
+}
+
+/* ---------------- Big cookie ---------------- */
 .click-btn {
     display: block;
-    width: 100%;
-    font-size: 1.5rem;
-    padding: 1.5rem;
-    background: #f7d774;
-    border: none;
-    border-radius: 12px;
+    width: min(220px, 64vw);
+    height: min(220px, 64vw);
+    margin: 18px auto 24px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
-    transition: transform .1s;
+    font-size: 0;
+    color: transparent;
+    background:
+        radial-gradient(circle at 30% 27%, #4a2a14 0 3.2%, transparent 3.6%),
+        radial-gradient(circle at 65% 23%, #3d2110 0 2.8%, transparent 3.2%),
+        radial-gradient(circle at 73% 51%, #4a2a14 0 3.8%, transparent 4.2%),
+        radial-gradient(circle at 46% 68%, #3d2110 0 3.4%, transparent 3.8%),
+        radial-gradient(circle at 24% 60%, #4a2a14 0 2.7%, transparent 3.1%),
+        radial-gradient(circle at 57% 41%, #5a3418 0 2.2%, transparent 2.6%),
+        radial-gradient(circle at 36% 79%, #4a2a14 0 2.1%, transparent 2.5%),
+        radial-gradient(circle at 65% 70%, #3d2110 0 2%, transparent 2.4%),
+        radial-gradient(circle at 32% 26%, rgba(255, 246, 214, .38), transparent 46%),
+        radial-gradient(circle at 50% 46%, #eac083 0%, #d8a35f 34%, #bd8243 60%, #925a28 84%, #6b3d18 100%);
+    box-shadow:
+        inset 0 -18px 28px rgba(80, 40, 10, .5),
+        inset 0 12px 22px rgba(255, 240, 200, .22),
+        0 8px 18px rgba(0, 0, 0, .8),
+        0 0 50px rgba(255, 180, 80, .08);
+    transition: transform .08s ease-out, filter .15s ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.click-btn:hover {
+    filter: brightness(1.12);
+    transform: scale(1.02);
 }
 
 .click-btn:active {
     transform: scale(.97);
+    filter: brightness(1.06);
 }
 
+.click-btn:focus-visible {
+    outline: 1px solid rgba(255, 200, 100, .6);
+    outline-offset: 5px;
+}
+
+.click-btn:disabled {
+    cursor: default;
+}
+
+/* ---------------- Store section heading ---------------- */
+h2 {
+    margin: 10px 0 0;
+    padding: 12px 10px 8px;
+    text-align: center;
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 700;
+    font-variant: small-caps;
+    letter-spacing: .02em;
+    color: #fff;
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, .55) 20%,
+            rgba(0, 0, 0, .55) 80%,
+            rgba(0, 0, 0, 0));
+    text-shadow:
+        0 -2px 6px rgba(255, 255, 200, .55),
+        0 1px 0 #646464,
+        0 2px 4px #000;
+}
+
+h2::before,
+h2::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin: 6px 0;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, .25),
+            rgba(255, 255, 255, 0));
+}
+
+/* ---------------- Store items ---------------- */
 .shop {
-    display: grid;
-    gap: .5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px 12px 0;
 }
 
 .buy {
-    padding: .8rem 1rem;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background: #fff;
-    cursor: pointer;
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
     text-align: left;
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.2px;
+    line-height: 1.25;
+    color: #fff;
+    text-shadow: 0 1px 1px #000, 0 2px 6px #000;
+    cursor: pointer;
+    border: 1px solid #000;
+    border-top-color: rgba(255, 255, 255, .14);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .3)),
+        #12100e;
+    box-shadow:
+        inset 0 0 16px rgba(0, 0, 0, .9),
+        0 1px 2px rgba(0, 0, 0, .8);
+    transition: box-shadow .2s ease, filter .2s ease, opacity .2s ease;
 }
 
 .buy:hover {
-    background: #f5f5f5;
+    z-index: 2;
+    box-shadow:
+        inset 0 0 16px #fed,
+        0 0 1px #000;
+    filter: brightness(1.15);
 }
 
-button:disabled {
+.buy:active {
+    filter: none;
+    box-shadow:
+        inset 0 0 16px #000,
+        0 0 1px #000;
+}
+
+.buy:focus-visible {
+    outline: 1px solid rgba(255, 200, 100, .5);
+    outline-offset: -1px;
+}
+
+.buy:disabled {
     opacity: .5;
-    cursor: wait;
+    filter: grayscale(100%);
+    pointer-events: none;
 }
 
-#status {
-    min-height: 1.5rem;
-    text-align: center;
-    font-weight: 500;
-}
-
-#status[data-soort="error"] {
-    color: #c0392b;
-}
-
-#status[data-soort="success"] {
-    color: #27ae60;
-}
-
+/* ---------------- Golden cookie toast ---------------- */
 .golden-toast {
     position: fixed;
-    top: 20px;
+    top: 24px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #ffd94d, #efa31c);
-    color: #5a2d00;
-    padding: 1rem 2rem;
-    border-radius: 12px;
+    padding: 10px 22px;
+    color: #fff;
+    font-family: var(--font-title);
+    font-size: 15px;
     font-weight: 700;
-    font-size: 1.15rem;
-    box-shadow: 0 6px 20px rgba(255, 165, 0, .55);
+    letter-spacing: .02em;
+    text-shadow: 0 1px 2px #000, 0 0 10px rgba(255, 220, 120, .4);
+    background: #000;
+    border: 2px solid var(--gold-line);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 2px #000,
+        0 6px 18px rgba(0, 0, 0, .8),
+        inset 0 0 14px rgba(255, 255, 150, .18);
     z-index: 2147483646;
-    animation: golden-toast-in .35s cubic-bezier(.2, 1.6, .5, 1);
     pointer-events: none;
+    animation: golden-toast-in .3s cubic-bezier(.2, 1.4, .5, 1);
 }
 
 @keyframes golden-toast-in {
     from {
         opacity: 0;
-        transform: translate(-50%, -20px) scale(.9);
+        transform: translate(-50%, -16px) scale(.95);
     }
 
     to {
         opacity: 1;
         transform: translate(-50%, 0) scale(1);
+    }
+}
+
+/* ---------------- Scrollbars (as in the game) ---------------- */
+::-webkit-scrollbar {
+    -webkit-appearance: none;
+    width: 17px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #bbb;
+    border: 2px solid #111;
+    box-shadow: 0 0 0 1px #eee inset;
+}
+
+body {
+    scrollbar-color: #bbb #111;
+}
+
+/* ============================================================
+   Desktop game layout: cookie left, store panel right
+   ============================================================ */
+@media (min-width: 820px) {
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+        padding-bottom: 0;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E"),
+            linear-gradient(to right,
+                rgba(0, 0, 0, 0) calc(100% - 300px),
+                rgba(0, 0, 0, .55) calc(100% - 300px)),
+            radial-gradient(ellipse at 45% 40%, rgba(90, 64, 34, .30), rgba(0, 0, 0, .88) 72%);
+        background-size: 160px 160px, auto, auto;
+    }
+
+    h1 {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        padding: 22px 24px 4px;
+    }
+
+    .stats {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: stretch;
+        margin: 12px 24px 0;
+    }
+
+    .click-btn {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: center;
+        align-self: center;
+        width: 256px;
+        height: 256px;
+        margin: 0;
+    }
+
+    #status {
+        grid-column: 1;
+        grid-row: 4;
+        margin: 8px 24px 14px;
+    }
+
+    h2 {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+    }
+
+    .shop {
+        grid-column: 2;
+        grid-row: 2 / -1;
+        overflow-y: auto;
+        min-height: 0;
+        padding: 8px 10px 40px;
+    }
+
+    .buy {
+        font-size: 17px;
+    }
+}
+
+/* ---------------- Small screens ---------------- */
+@media (max-width: 480px) {
+    h1 {
+        padding-top: 18px;
+    }
+
+    .buy {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+}
+
+/* ---------------- Respect reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
     }
 }

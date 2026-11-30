@@ -41,6 +41,7 @@ if ($action === 'click') {
 
 // -------- AJAX: tick (elke seconde, voor live UI) --------
 if ($action === 'tick') {
+    $SaveFile->addAmount($ClickPower->getPerSecond());
     jsonResponse([
         'amount'     => $SaveFile->getAmount(),
         'clickPower' => $ClickPower->getAmount(),
@@ -105,7 +106,7 @@ $items = $Shop->alle();
 <head>
     <meta charset="UTF-8">
     <title>Cookie Clicker</title>
-    <link rel="stylesheet" href="public/style.css">
+    <link rel="stylesheet" href="public/style.css?v=<?= filemtime(__DIR__ . '/public/style.css') ?>">
 </head>
 
 <body>

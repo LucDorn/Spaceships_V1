@@ -18,6 +18,7 @@ final class SaveFile
         return $this->amount;
     }
 
+
     public function setAmount(int $amount): void
     {
         $this->amount = max(0, $amount);
