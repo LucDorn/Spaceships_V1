@@ -2,6 +2,7 @@ const amountEl = document.getElementById('amount');
 const clickPowEl = document.getElementById('clickPower');
 const perSecEl = document.getElementById('perSecond');
 const statusEl = document.getElementById('status');
+const buyButtons = document.querySelectorAll('.buy');
 
 
 async function send(action, extra = {}) {
@@ -20,10 +21,23 @@ async function send(action, extra = {}) {
     }
 }
 
+function updateShopKosten(costs) {
+    if (!costs) return;
+
+    buyButtons.forEach(btn => {
+        const kost = costs[btn.dataset.item];
+        if (kost === undefined) return;
+
+        const tekst = `${btn.dataset.item} — ${kost} 🍪`;
+        if (btn.textContent !== tekst) btn.textContent = tekst;
+    });
+}
+
 function updateUI(data) {
     if (data.amount !== undefined) amountEl.textContent = Math.floor(data.amount);
     if (data.clickPower !== undefined) clickPowEl.textContent = data.clickPower;
     if (data.perSecond !== undefined) perSecEl.textContent = Math.floor(data.perSecond);
+    updateShopKosten(data.costs);
 }
 
 

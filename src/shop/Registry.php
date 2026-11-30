@@ -13,6 +13,7 @@ final class Registry
     {
         $this->items = [
             new Clicker(),
+            new Verdubbelaar(),
             new Grandma(),
             new Farm(),
             new Bakkerij(),

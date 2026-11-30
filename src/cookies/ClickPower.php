@@ -8,6 +8,9 @@ use user\SaveFile;
 
 final class ClickPower
 {
+    /** Aantal gekochte verdubbelaars; bepaalt de klik-vermenigvuldiger. */
+    public const SESSIE_DUBBELINGEN = 'verdubbelaar_aantal';
+
     private int $clickPower;
     private int $perSecond;
 
@@ -54,15 +57,36 @@ final class ClickPower
         $this->perSecond;
     }
 
+    /**
+     * Hoeveel keer de clickkracht al verdubbeld is.
+     */
+    public function getVerdubbelingen(): int
+    {
+        return (int) ($_SESSION[self::SESSIE_DUBBELINGEN] ?? 0);
+    }
+
+    /**
+     * Elke +1 clickkracht is nu deze waarde waard (1, 2, 4, 8, ...).
+     */
+    public function getClickMultiplier(): int
+    {
+        return 1 << min($this->getVerdubbelingen(), 30);
+    }
+
     public function verdubbelClickPower(): void
     {
         $this->clickPower *= 2;
         $_SESSION['clickPower'] = $this->clickPower;
+        $_SESSION[self::SESSIE_DUBBELINGEN] = $this->getVerdubbelingen() + 1;
     }
 
+    /**
+     * Verhoogt de clickkracht. Nieuwe clickers krijgen automatisch
+     * de boost van alle gekochte verdubbelaars.
+     */
     public function verhoogClickPower(int $x): void
     {
-        $this->clickPower += $x;
+        $this->clickPower += $x * $this->getClickMultiplier();
         $_SESSION['clickPower'] = $this->clickPower;
     }
 

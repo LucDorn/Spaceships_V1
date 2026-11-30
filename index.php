@@ -20,6 +20,18 @@ function jsonResponse(array $data, int $code = 200): void
     exit;
 }
 
+/** Actuele prijzen van alle winkelitems (verdubbelaar wordt duurder). */
+function winkelKosten(Registry $shop): array
+{
+    $kosten = [];
+
+    foreach ($shop->alle() as $item) {
+        $kosten[$item->getNaam()] = $item->getKost();
+    }
+
+    return $kosten;
+}
+
 $SaveFile   = new SaveFile();
 $ClickPower = new ClickPower($SaveFile);
 $Shop       = new Registry();
@@ -36,6 +48,7 @@ if ($action === 'click') {
         'amount'     => $SaveFile->getAmount(),
         'clickPower' => $ClickPower->getAmount(),
         'perSecond'  => $ClickPower->getPerSecond(),
+        'costs'      => winkelKosten($Shop),
     ]);
 }
 
@@ -46,6 +59,7 @@ if ($action === 'tick') {
         'amount'     => $SaveFile->getAmount(),
         'clickPower' => $ClickPower->getAmount(),
         'perSecond'  => $ClickPower->getPerSecond(),
+        'costs'      => winkelKosten($Shop),
     ]);
 }
 
@@ -73,6 +87,7 @@ if ($action === 'buy') {
         'amount'     => $SaveFile->getAmount(),
         'clickPower' => $ClickPower->getAmount(),
         'perSecond'  => $ClickPower->getPerSecond(),
+        'costs'      => winkelKosten($Shop),
     ]);
 }
 // -------- AJAX: golden (gratis random item) --------
@@ -92,6 +107,7 @@ if ($action === 'golden') {
         'amount'     => $SaveFile->getAmount(),
         'clickPower' => $ClickPower->getAmount(),
         'perSecond'  => $ClickPower->getPerSecond(),
+        'costs'      => winkelKosten($Shop),
     ]);
 }
 
