@@ -4,6 +4,36 @@ const perSecEl = document.getElementById('perSecond');
 const statusEl = document.getElementById('status');
 const buyButtons = document.querySelectorAll('.buy');
 
+const GETAL_EENHEDEN = [
+    [1e33, 'dec'],
+    [1e30, 'non'],
+    [1e27, 'oct'],
+    [1e24, 'sept'],
+    [1e21, 'sext'],
+    [1e18, 'quint'],
+    [1e15, 'quad'],
+    [1e12, 'tril'],
+    [1e9, 'bil'],
+    [1e6, 'mil'],
+];
+
+/** 1000000 => "1mil", 1234567 => "1.23mil", 1e9 => "1bil". */
+function formatGetal(waarde) {
+    const getal = Math.floor(Number(waarde) || 0);
+    const abs = Math.abs(getal);
+
+    if (abs < 1e6) return String(getal);
+
+    for (const [deler, suffix] of GETAL_EENHEDEN) {
+        if (abs >= deler) {
+            const afgekapt = Math.floor((getal / deler) * 100 + 1e-9) / 100;
+            return afgekapt + suffix;
+        }
+    }
+
+    return String(getal);
+}
+
 
 async function send(action, extra = {}) {
     const body = new FormData();
@@ -28,15 +58,15 @@ function updateShopKosten(costs) {
         const kost = costs[btn.dataset.item];
         if (kost === undefined) return;
 
-        const tekst = `${btn.dataset.item} — ${kost} 🍪`;
+        const tekst = `${btn.dataset.item} — ${formatGetal(kost)} 🍪`;
         if (btn.textContent !== tekst) btn.textContent = tekst;
     });
 }
 
 function updateUI(data) {
-    if (data.amount !== undefined) amountEl.textContent = Math.floor(data.amount);
-    if (data.clickPower !== undefined) clickPowEl.textContent = data.clickPower;
-    if (data.perSecond !== undefined) perSecEl.textContent = Math.floor(data.perSecond);
+    if (data.amount !== undefined) amountEl.textContent = formatGetal(data.amount);
+    if (data.clickPower !== undefined) clickPowEl.textContent = formatGetal(data.clickPower);
+    if (data.perSecond !== undefined) perSecEl.textContent = formatGetal(data.perSecond);
     updateShopKosten(data.costs);
 }
 

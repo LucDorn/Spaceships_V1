@@ -6,6 +6,7 @@ ob_start();
 session_start();
 
 require_once __DIR__ . '/src/AllSrc.php';
+require_once __DIR__ . '/src/format.php';
 
 use cookies\ClickPower;
 use user\SaveFile;
@@ -20,7 +21,9 @@ function jsonResponse(array $data, int $code = 200): void
     exit;
 }
 
-/** Actuele prijzen van alle winkelitems (verdubbelaar wordt duurder). */
+/**
+ * Actuele prijzen van alle winkelitems (verdubbelaar wordt duurder).
+ */
 function winkelKosten(Registry $shop): array
 {
     $kosten = [];
@@ -130,9 +133,9 @@ $items = $Shop->alle();
     <h1>🍪 Cookie Clicker</h1>
 
     <div class="stats">
-        <p>Cookies: <strong id="amount"><?= htmlspecialchars((string) $SaveFile->getAmount()) ?></strong></p>
-        <p>Per klik: <strong id="clickPower"><?= htmlspecialchars((string) $ClickPower->getAmount()) ?></strong></p>
-        <p>Per seconde: <strong id="perSecond"><?= htmlspecialchars((string) $ClickPower->getPerSecond()) ?></strong></p>
+        <p>Cookies: <strong id="amount"><?= htmlspecialchars(formatteerGetal($SaveFile->getAmount())) ?></strong></p>
+        <p>Per klik: <strong id="clickPower"><?= htmlspecialchars(formatteerGetal($ClickPower->getAmount())) ?></strong></p>
+        <p>Per seconde: <strong id="perSecond"><?= htmlspecialchars(formatteerGetal($ClickPower->getPerSecond())) ?></strong></p>
     </div>
 
     <p id="status" aria-live="polite"></p>
@@ -143,7 +146,7 @@ $items = $Shop->alle();
     <div class="shop">
         <?php foreach ($items as $item): ?>
             <button class="buy" data-item="<?= htmlspecialchars($item->getNaam()) ?>">
-                <?= htmlspecialchars($item->getNaam()) ?> — <?= htmlspecialchars((string) $item->getKost()) ?> 🍪
+                <?= htmlspecialchars($item->getNaam()) ?> — <?= htmlspecialchars(formatteerGetal($item->getKost())) ?> 🍪
             </button>
         <?php endforeach; ?>
     </div>
