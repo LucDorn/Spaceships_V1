@@ -7,10 +7,7 @@ namespace Shop;
 use cookies\ClickPower;
 use user\SaveFile;
 
-/**
- * Verdubbelt de clickkracht.
- * Elke aankoop kost 5x zoveel als de vorige; de eerste kost 100.
- */
+//Verdubbelt de clickkracht na aankoop
 final class Verdubbelaar implements Koopbaar
 {
     private const BASIS_KOST  = 100;
@@ -21,7 +18,7 @@ final class Verdubbelaar implements Koopbaar
         return 'verdubbelaar';
     }
 
-    /** Hoe vaak deze upgrade al gekocht is. */
+    // Hoe vaak deze upgrade al gekocht is. 
     public function getAantal(): int
     {
         return (int) ($_SESSION[ClickPower::SESSIE_DUBBELINGEN] ?? 0);

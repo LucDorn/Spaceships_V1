@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace user;
 
+// waar alle shop dingen aan vast zitten 
 final class SaveFile
 {
     private int $amount;

@@ -39,12 +39,10 @@ $SaveFile   = new SaveFile();
 $ClickPower = new ClickPower($SaveFile);
 $Shop       = new Registry();
 
-// Passieve inkomsten syncen op basis van verstreken tijd
-// $ClickPower->syncTime();
 
 $action = $_POST['action'] ?? '';
 
-// -------- AJAX: click --------
+// -------- actie: click --------
 if ($action === 'click') {
     $ClickPower->cookieClick();
     jsonResponse([
@@ -55,7 +53,7 @@ if ($action === 'click') {
     ]);
 }
 
-// -------- AJAX: tick (elke seconde, voor live UI) --------
+// -------- actie: in game ticks --------
 if ($action === 'tick') {
     $SaveFile->addAmount($ClickPower->getPerSecond());
     jsonResponse([
@@ -66,7 +64,7 @@ if ($action === 'tick') {
     ]);
 }
 
-// -------- AJAX: buy --------
+// -------- actie: buy --------
 if ($action === 'buy') {
     $naam = $_POST['name'] ?? '';
     $item = $Shop->vind($naam);
@@ -93,7 +91,7 @@ if ($action === 'buy') {
         'costs'      => winkelKosten($Shop),
     ]);
 }
-// -------- AJAX: golden (gratis random item) --------
+// -------- Actie: goede koekje geklikt --------
 if ($action === 'golden') {
     $item = $Shop->random();
 
@@ -101,7 +99,6 @@ if ($action === 'golden') {
         jsonResponse(['error' => 'Geen items beschikbaar'], 500);
     }
 
-    // BELANGRIJK: geen kost aftrekken — het is een gratis reward
     $item->pasToe($ClickPower, $SaveFile);
 
     jsonResponse([
@@ -114,7 +111,7 @@ if ($action === 'golden') {
     ]);
 }
 
-// -------- Page render --------
+// -------- vergeet onnodige dingen --------
 while (ob_get_level() > 0) ob_end_clean();
 
 $items = $Shop->alle();

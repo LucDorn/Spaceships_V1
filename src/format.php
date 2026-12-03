@@ -2,11 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Korte weergave van grote getallen:
- * 1.000.000 => 1mil, 1.234.567 => 1.23mil, 1.000.000.000 => 1bil.
- * Maximaal 2 cijfers achter de komma (afgekapt), zonder overbodige nullen.
- */
+// manier van hoe getalen worden laten zien als ze te groot worden 
 function formatteerGetal(int $getal): string
 {
     $abs = abs($getal);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-/** hoe het werkt met functie oproepingg
+/** functie oproepen 
  *  namespace → bestandspad.
  *
  *   cookies\ClickPower   →  src/cookies/ClickPower.php
